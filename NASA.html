@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earth Pulse - NASA Space Apps 2025</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #e8e8e8;
+        color: #333;
+    }
+    header {
+        background-color: #4d4d4d;
+        color: #f0f0f0;
+        padding: 20px;
+        text-align: center;
+    }
+    main {
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1, h2 {
+        color: #666666;
+    }
+    .data-section {
+        margin-bottom: 30px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background-color: #999999;
+        color: #f0f0f0;
+    }
+    canvas {
+        margin-bottom: 30px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 10px;
+    }
+    footer {
+        text-align: center;
+        padding: 15px;
+        background-color: #4d4d4d;
+        color: #f0f0f0;
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Earth Pulse</h1>
+    <p>NASA Space Apps Challenge 2025 – 25 years of Terra Satellite Observations</p>
+</header>
+
+<main>
+    <section class="description data-section">
+        <h2>Project Description</h2>
+        <p>The "Earth Pulse" project visualizes environmental changes over the last 25 years using NASA Terra satellite data.
+        This demonstration shows forest cover, glacier area, and CO₂ levels with interactive charts for better understanding.</p>
+    </section>
+
+    <section class="nasa-data data-section">
+        <h2>Sample NASA Data (Simulated)</h2>
+        <table>
+            <tr>
+                <th>Year</th>
+                <th>Forest Cover (%)</th>
+                <th>Glacier Area (km²)</th>
+                <th>CO₂ Levels (ppm)</th>
+            </tr>
+            <tr><td>2000</td><td>100</td><td>150000</td><td>370</td></tr>
+            <tr><td>2005</td><td>95</td><td>146000</td><td>380</td></tr>
+            <tr><td>2010</td><td>90</td><td>140500</td><td>390</td></tr>
+            <tr><td>2015</td><td>85</td><td>135000</td><td>400</td></tr>
+            <tr><td>2020</td><td>80</td><td>130000</td><td>410</td></tr>
+            <tr><td>2025</td><td>75</td><td>125000</td><td>420</td></tr>
+        </table>
+    </section>
+
+    <section class="charts data-section">
+        <h2>Visualized Data</h2>
+        <canvas id="forestChart" width="400" height="200"></canvas>
+        <canvas id="glacierChart" width="400" height="200"></canvas>
+        <canvas id="co2Chart" width="400" height="200"></canvas>
+    </section>
+
+    <section class="impact data-section">
+        <h2>Impact on Communities and Environment</h2>
+        <p>Observed trends affect ecosystems, resources, agriculture, and human livelihoods. Visualizing these changes helps raise awareness and encourages protective actions.</p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 NASA Space Apps Challenge | Project: Earth Pulse</p>
+</footer>
+
+<!-- Chart.js library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const years = [2000, 2005, 2010, 2015, 2020, 2025];
+    const forestData = [100, 95, 90, 85, 80, 75];
+    const glacierData = [150000, 146000, 140500, 135000, 130000, 125000];
+    const co2Data = [370, 380, 390, 400, 410, 420];
+
+    const ctxForest = document.getElementById('forestChart').getContext('2d');
+    new Chart(ctxForest, {
+        type: 'line',
+        data: {
+            labels: years,
+            datasets: [{
+                label: 'Forest Cover (%)',
+                data: forestData,
+                borderColor: 'gray',
+                backgroundColor: 'rgba(128,128,128,0.2)',
+                fill: true
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    const ctxGlacier = document.getElementById('glacierChart').getContext('2d');
+    new Chart(ctxGlacier, {
+        type: 'line',
+        data: {
+            labels: years,
+            datasets: [{
+                label: 'Glacier Area (km²)',
+                data: glacierData,
+                borderColor: 'darkgray',
+                backgroundColor: 'rgba(169,169,169,0.2)',
+                fill: true
+            }]
+        },
+        options: { responsive: true }
+    });
+
+    const ctxCO2 = document.getElementById('co2Chart').getContext('2d');
+    new Chart(ctxCO2, {
+        type: 'line',
+        data: {
+            labels: years,
+            datasets: [{
+                label: 'CO₂ Levels (ppm)',
+                data: co2Data,
+                borderColor: 'dimgray',
+                backgroundColor: 'rgba(105,105,105,0.2)',
+                fill: true
+            }]
+        },
+        options: { responsive: true }
+    });
+</script>
+
+</body>
+</html>
